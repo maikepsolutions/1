@@ -1,0 +1,17 @@
+{
+  "codigo": "MSP-2WSJE-NPPSN-BH2CP",
+  "tipo": "pro",
+  "nome": "PRO",
+  "dataAtivacao": "2026-03-13T12:55:39.205Z",
+  "dataExpiracao": "2027-03-13T12:55:39.205Z",
+  "ativa": true,
+  "diasValidade": 365,
+  "modulos": [
+    "faturas",
+    "pagamentos",
+    "notas-credito",
+    "fornecedores",
+    "relatorios",
+    "banco-horas"
+  ]
+}

@@ -1,0 +1,145 @@
+================================================================================
+  MEU SUPER PRO - MODULO DE IA - INSTRUCOES SIMPLES
+================================================================================
+
+O QUE ESTA INCLUIDO:
+--------------------
+✅ ai-service/          - Servico Python de IA (completo)
+✅ AssistenteIA.tsx     - Assistente virtual
+✅ OCRUpload.tsx        - Upload de faturas com OCR
+✅ RelatoriosIATab.tsx  - Aba de relatorios IA
+✅ routes-ia.js         - Rotas do servidor Node.js
+✅ Scripts automaticos  - Para instalar tudo
+
+================================================================================
+METODO 1: AUTOMATICO (Recomendado)
+================================================================================
+
+1. Copia esta pasta "ia-para-instalar" para dentro da pasta do teu projeto
+
+2. Corre o instalador automatico:
+   
+   INSTALAR-IA-AUTOMATICO.bat
+
+3. Instala as dependencias Python:
+   
+   cd ai-service
+   pip install -r requirements.txt
+
+4. Inicia tudo:
+   
+   Terminal 1: python ai-service/app.py
+   Terminal 2: npm run server
+   Terminal 3: npm run dev
+
+================================================================================
+METODO 2: MANUAL (Copiar e Colar)
+================================================================================
+
+PASSO 1: Instalar axios
+-----------------------
+npm install axios
+
+PASSO 2: Copiar ficheiros Python
+--------------------------------
+Copia a pasta "ai-service" para a raiz do teu projeto
+
+PASSO 3: Copiar componentes React
+---------------------------------
+Copia estes ficheiros para "src/components/":
+- AssistenteIA.tsx
+- OCRUpload.tsx  
+- Copia RelatoriosIATab.tsx para "src/components/tabs/"
+
+PASSO 4: Copiar rotas do servidor
+----------------------------------
+Copia "routes-ia.js" para a pasta "server/"
+
+PASSO 5: Atualizar server/index.js
+-----------------------------------
+Abre "server/index.js" e:
+
+1. ADICIONA no topo (com os outros imports):
+   const axios = require('axios');
+
+2. ADICIONA nas licencas (depois de 'pro'):
+   'intermedio-ia': { nome: 'Intermedio IA', dias: 180, modulos: ['faturas', 'pagamentos', 'notas-credito', 'fornecedores', 'ia-basica'] },
+   'pro-ia': { nome: 'PRO IA', dias: 365, modulos: ['faturas', 'pagamentos', 'notas-credito', 'fornecedores', 'relatorios', 'banco-horas', 'ia-completa', 'ocr', 'assistente'] },
+
+3. ADICIONA no final, antes de iniciarServidor():
+   require('./routes-ia')(app, pool, dbConnected);
+
+PASSO 6: Atualizar Dashboard.tsx
+---------------------------------
+Abre "src/components/Dashboard.tsx" e:
+
+1. ADICIONA imports:
+   import RelatoriosIATab from './tabs/RelatoriosIATab';
+   import AssistenteIA from '../AssistenteIA';
+
+2. ADICIONA ao tipo TabType:
+   | 'relatorios-ia'
+
+3. ADICIONA a funcao temAcessoIA():
+   const temAcessoIA = (): boolean => {
+     if (utilizador.is_admin) return true;
+     if (!licencaStatus || !licencaStatus.valida) return false;
+     return licencaStatus.tipo === 'intermedio-ia' || 
+            licencaStatus.tipo === 'pro-ia' ||
+            licencaStatus.tipo === 'pro';
+   };
+
+4. ADICIONA case em isTabPermitida():
+   case 'relatorios-ia':
+     return temAcessoIA();
+
+5. ADICIONA case em renderTab():
+   case 'relatorios-ia':
+     return <RelatoriosIATab />;
+
+6. ADICIONA botao na navegacao (depois de Relatorios):
+   {temAcessoIA() && (
+     <button onClick={() => setActiveTab('relatorios-ia')} 
+             style={activeTab === 'relatorios-ia' ? styles.navButtonActive : styles.navButton}>
+       🤖 Relatorios IA
+     </button>
+   )}
+
+7. ADICIONA no final (antes de fechar </div>):
+   {temAcessoIA() && <AssistenteIA utilizador={utilizador} />}
+
+================================================================================
+VERIFICACAO
+================================================================================
+
+Depois de instalar, verifica:
+
+1. Servico IA: http://localhost:5001/health
+2. Status IA:  http://localhost:3001/api/ia/status
+3. Nova aba "🤖 Relatorios IA" no dashboard
+4. Assistente 🤖 no canto inferior direito
+
+================================================================================
+LICENCAS IA
+================================================================================
+
+Intermedio IA (6 meses):
+- Analise de faturas
+- Previsao de atrasos
+- Alertas inteligentes
+- Classificacao de fornecedores
+
+PRO IA (1 ano):
+- Tudo do Intermedio IA
+- OCR de faturas
+- Assistente virtual completo
+- Relatorios gerados por IA
+
+================================================================================
+SUPORTE
+================================================================================
+
+Email: maike.lopes.7@gmail.com
+Telefone: 964689412
+
+================================================================================
